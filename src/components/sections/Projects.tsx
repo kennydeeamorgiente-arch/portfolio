@@ -45,10 +45,12 @@ const caseStudies: CaseStudy[] = [
     name: "PacBiz Ticketing System",
     type: "Relevant Experience",
     role: "IT Intern Web Developer - Admin Dashboard",
-    image: "/images/projects/campus-event-system.svg",
+    image: "/images/projects/Pac-Biz-Login.png",
     proofImages: [
-      "/images/projects/campus-event-system-proof.svg",
-      "/images/projects/campus-event-system.svg",
+      "/images/projects/Pac-Biz-Login.png",
+      "/images/projects/Pac-Biz-TechView.png",
+      "/images/projects/Pac-Biz-HRview.png",
+      "/images/projects/Pac-Biz-EmpView.png",
     ],
     problem:
       "Manual handling and triaging of support requests caused bottlenecks and delayed response times.",
@@ -62,21 +64,36 @@ const caseStudies: CaseStudy[] = [
       "Structured dashboard data and ticket records for faster triage and clearer monitoring.",
     ],
     stack: {
-      frontend: ["Next.js", "React", "Tailwind CSS"],
-      backend: ["Node.js Backend", "API Routes", "WebSocket-ready workflows"],
-      framework: ["Next.js App Router", "Node.js"],
+      frontend: [
+        "Next.js 16",
+        "React 19",
+        "Tailwind CSS",
+        "Chart.js",
+      ],
+      backend: [
+        "Node.js",
+        "Express",
+        "Socket.IO",
+        "JWT Auth",
+      ],
+      framework: ["Next.js App Router", "Express API"],
       database: ["MySQL"],
-      integrations: ["Gmail OAuth", "Email automation"],
+      integrations: [
+        "Gmail OAuth/API",
+        "Ollama/OpenAI",
+        "CSV/XLSX Import",
+      ],
     },
   },
   {
     name: "Pasok-Pay",
     type: "Relevant Experience",
     role: "Part-Time Web Developer",
-    image: "/images/projects/inventory-dashboard.svg",
+    image: "/images/projects/Pasokpay-login.png",
     proofImages: [
-      "/images/projects/inventory-dashboard-proof.svg",
-      "/images/projects/certificate-vault-proof.svg",
+      "/images/projects/Pasokpay-login.png",
+      "/images/projects/Pasokpay-adminhrview.png",
+      "/images/projects/Pasokpay-empview.png",
     ],
     problem:
       "The client, a product distributor, struggled with manual payroll calculations and inaccurate clock-in/out tracking.",
@@ -90,22 +107,37 @@ const caseStudies: CaseStudy[] = [
       "Designed dashboard surfaces for reviewing payroll data before payout processing.",
     ],
     stack: {
-      frontend: ["Next.js", "React", "Tailwind CSS"],
-      backend: ["Node.js Backend", "Payroll computation logic", "API endpoints"],
-      framework: ["Next.js App Router", "Node.js"],
-      database: ["PostgreSQL"],
-      platform: ["Supabase Platform"],
-      integrations: ["CSV export", "Payout workflow support"],
+      frontend: [
+        "React Native / Expo",
+        "Next.js Web",
+        "React Navigation",
+        "Zustand",
+      ],
+      backend: [
+        "Supabase Auth",
+        "Supabase Edge Functions",
+        "Payroll Logic",
+      ],
+      framework: ["Expo", "Next.js App Router", "Supabase"],
+      database: ["PostgreSQL", "Row Level Security"],
+      platform: ["Supabase Platform", "Expo", "Vercel-ready Web"],
+      integrations: [
+        "Xendit/GCash Sandbox",
+        "CSV/XLS Export",
+        "PDF Payslips",
+      ],
     },
   },
   {
     name: "TapPark",
     type: "Capstone Project",
     role: "Web Developer - Admin Dashboard",
-    image: "/images/projects/certificate-vault.svg",
+    image: "/images/projects/Tappark-Login.png",
     proofImages: [
-      "/images/projects/certificate-vault-proof.svg",
-      "/images/projects/certificate-vault.svg",
+      "/images/projects/Tappark-Login.png",
+      "/images/projects/Tappark-dashboard-Admin.png",
+      "/images/projects/Tappark-parkingmanagement.png",
+      "/images/projects/Tappark-layoutdesigner.png",
     ],
     problem:
       "Inefficient campus parking management led to congestion and a lack of visibility into available spaces.",
@@ -120,21 +152,36 @@ const caseStudies: CaseStudy[] = [
       "Structured CodeIgniter controllers/models around parking operations and reporting.",
     ],
     stack: {
-      frontend: ["PHP Views", "JavaScript", "Bootstrap-style admin UI"],
-      backend: ["PHP", "CodeIgniter Controllers", "CodeIgniter Models"],
-      framework: ["CodeIgniter 4"],
-      database: ["MySQL"],
-      integrations: ["Geoapify Proxy", "Activity logs"],
+      frontend: [
+        "PHP Views",
+        "JavaScript / jQuery",
+        "Bootstrap",
+        "Chart.js",
+      ],
+      backend: [
+        "PHP",
+        "CodeIgniter MVC",
+        "Session Auth",
+        "Activity Logging",
+      ],
+      framework: ["CodeIgniter 4", "Composer"],
+      database: ["MySQL/MariaDB", "Migrations"],
+      integrations: [
+        "Geoapify",
+        "Layout Designer",
+        "CSV Exports",
+      ],
     },
   },
   {
     name: "FUSOMS",
     type: "University Project",
     role: "Web Developer",
-    image: "/images/projects/inventory-dashboard.svg",
+    image: "/images/projects/FUSOMS-Login.png",
     proofImages: [
-      "/images/projects/inventory-dashboard-proof.svg",
-      "/images/projects/inventory-dashboard.svg",
+      "/images/projects/FUSOMS-Login.png",
+      "/images/projects/FUSOMS-AdminView.png",
+      "/images/projects/FUSOMS-Orgview.png",
     ],
     problem:
       "Student organizations lacked a unified platform to propose, approve, and track campus events.",
@@ -148,11 +195,26 @@ const caseStudies: CaseStudy[] = [
       "Used CodeIgniter migrations/models for events, organizations, access levels, approvals, reports, and notifications.",
     ],
     stack: {
-      frontend: ["PHP Views", "JavaScript", "AJAX"],
-      backend: ["PHP", "CodeIgniter Controllers", "Services"],
-      framework: ["CodeIgniter 4"],
-      database: ["MySQL"],
-      integrations: ["Google Calendar service", "Notifications"],
+      frontend: [
+        "PHP Views",
+        "JavaScript / AJAX",
+        "jQuery",
+        "TinyMCE",
+      ],
+      backend: [
+        "PHP",
+        "CodeIgniter MVC",
+        "Services",
+        "Report Generation",
+      ],
+      framework: ["CodeIgniter 4", "Composer"],
+      database: ["MySQL/MariaDB", "Migrations", "Event Scheduler"],
+      integrations: [
+        "Google OAuth",
+        "Google Calendar API",
+        "Notifications",
+        "PDF/CSV Exports",
+      ],
     },
   },
 ];
@@ -276,14 +338,21 @@ export function Projects() {
                       </div>
                     </div>
 
-                    <div className="relative min-h-[18rem] overflow-hidden rounded-[1.1rem] border border-bone/10 bg-bone/[0.04]">
-                      <Image
-                        alt={`${project.name} project preview`}
-                        className="object-cover"
-                        fill
-                        sizes="(min-width: 1024px) 36vw, 100vw"
-                        src={project.image}
-                      />
+                    <div className="grid self-start gap-4">
+                      {project.proofImages.slice(0, 2).map((image, imageIndex) => (
+                        <div
+                          className="relative aspect-[1919/1000] overflow-hidden rounded-[1.1rem] border border-bone/10 bg-charcoal/70"
+                          key={`${project.name}-preview-${image}`}
+                        >
+                          <Image
+                            alt={`${project.name} preview image ${imageIndex + 1}`}
+                            className="object-contain"
+                            fill
+                            sizes="(min-width: 1024px) 36vw, 100vw"
+                            src={image}
+                          />
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -408,12 +477,12 @@ export function Projects() {
                           <div className="grid gap-4">
                             {project.proofImages.map((image, proofIndex) => (
                               <div
-                                className="relative aspect-[16/10] overflow-hidden rounded-[1rem] border border-bone/10 bg-bone/[0.04]"
+                                className="relative aspect-[1919/1000] overflow-hidden rounded-[1rem] border border-bone/10 bg-charcoal/70"
                                 key={image}
                               >
                                 <Image
                                   alt={`${project.name} proof image ${proofIndex + 1}`}
-                                  className="object-cover"
+                                  className="object-contain"
                                   fill
                                   sizes="(min-width: 1024px) 38vw, 100vw"
                                   src={image}

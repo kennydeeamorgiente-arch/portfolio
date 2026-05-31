@@ -79,7 +79,7 @@
 }
 
 .cardImage {
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   transform: scale(1.02);
   transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
