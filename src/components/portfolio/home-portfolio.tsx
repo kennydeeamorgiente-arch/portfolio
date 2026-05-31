@@ -26,7 +26,6 @@ import {
   MapPin,
   Menu,
   Shield,
-  Terminal,
   X,
 } from "lucide-react";
 import Image from "next/image";
@@ -44,6 +43,7 @@ import {
   GitHubIcon,
   InstagramIcon,
   LinkedInIcon,
+  TechIcon,
 } from "@/components/ui/brand-icons";
 import {
   aboutParagraphs,
@@ -589,8 +589,14 @@ function HeroSection() {
                 src={profile.avatar}
               />
             </div>
-            <FloatingBadge className={styles.tagNext}>Next.js</FloatingBadge>
-            <FloatingBadge className={styles.tagNode}>Node.js</FloatingBadge>
+            <FloatingBadge className={styles.tagNext}>
+              <TechIcon aria-hidden="true" className={styles.techIcon} name="Next.js" />
+              Next.js
+            </FloatingBadge>
+            <FloatingBadge className={styles.tagNode}>
+              <TechIcon aria-hidden="true" className={styles.techIcon} name="Node.js" />
+              Node.js
+            </FloatingBadge>
             <FloatingBadge className={styles.tagGraduated}>
               <GraduationCap aria-hidden="true" size={14} />
               Graduated 2026
@@ -776,6 +782,7 @@ function TechStackSection() {
                   key={skill}
                   transition={{ delay: index * 0.025, duration: 0.28 }}
                 >
+                  <TechIcon aria-hidden="true" className={styles.techIcon} name={skill} />
                   {skill}
                 </motion.span>
               ))}
@@ -795,7 +802,7 @@ function MarqueeRow({ items, reverse = false }: { items: string[]; reverse?: boo
       <div className={`${styles.marqueeTrack} ${reverse ? styles.marqueeTrackReverse : ""}`}>
         {doubled.map((item, index) => (
           <span className={styles.marqueeItem} key={`${item}-${index}`}>
-            <Terminal aria-hidden="true" size={16} />
+            <TechIcon aria-hidden="true" className={styles.techIcon} name={item} />
             {item}
           </span>
         ))}
@@ -936,7 +943,10 @@ function ProjectCard({
                 <p>{label}</p>
                 <div>
                   {values.map((value) => (
-                    <span key={value}>{value}</span>
+                    <span key={value}>
+                      <TechIcon aria-hidden="true" className={styles.techIcon} name={value} />
+                      {value}
+                    </span>
                   ))}
                 </div>
               </div>

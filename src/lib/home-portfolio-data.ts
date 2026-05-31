@@ -81,6 +81,10 @@ export const techMarquee = [
   "PostgreSQL",
   "REST APIs",
   "Vector Embeddings",
+  "OpenAI",
+  "ChatGPT",
+  "Codex",
+  "Ollama",
   "Git",
   "GitHub",
   "Vercel",
@@ -126,6 +130,11 @@ export const stackCategories = [
   },
   {
     id: "04",
+    label: "AI Tools",
+    skills: ["OpenAI", "ChatGPT", "Codex", "Ollama", "Prompt Engineering", "Vector Embeddings"],
+  },
+  {
+    id: "05",
     label: "Tools",
     skills: [
       "Git",
@@ -167,7 +176,7 @@ export const projects = [
       integrations: ["Gmail OAuth", "Email automation"],
     },
     image: "/images/projects/Pac-Biz-TechView.png",
-    accentColor: "#D7FF3F",
+    accentColor: "#AEB8FF",
   },
   {
     id: "02",
@@ -192,7 +201,7 @@ export const projects = [
       database: ["PostgreSQL"],
     },
     image: "/images/projects/Pasokpay-adminhrview.png",
-    accentColor: "#D7FF3F",
+    accentColor: "#B8D8C4",
   },
   {
     id: "03",
@@ -216,7 +225,7 @@ export const projects = [
       database: ["MySQL"],
     },
     image: "/images/projects/Tappark-dashboard-Admin.png",
-    accentColor: "#D7FF3F",
+    accentColor: "#F2B6A0",
   },
   {
     id: "04",
@@ -240,7 +249,7 @@ export const projects = [
       database: ["MySQL"],
     },
     image: "/images/projects/FUSOMS-AdminView.png",
-    accentColor: "#D7FF3F",
+    accentColor: "#E6C7F2",
   },
 ];
 
@@ -256,7 +265,7 @@ export const education = [
       "Dean's Lister for consistent academic excellence, 2023-2026",
       "Special Recognition Award for excellence in design and implementation of the FUSOMS platform",
     ],
-    accent: "#D7FF3F",
+    accent: "#B8D8C4",
   },
   {
     period: "2019 - 2021",
@@ -268,7 +277,7 @@ export const education = [
       "Graduated With Honors",
       "Built the foundation for later IT and software development training",
     ],
-    accent: "#D7FF3F",
+    accent: "#AEB8FF",
   },
 ];
 
@@ -279,7 +288,7 @@ export const certifications = [
     issuer: "Cisco Networking Academy",
     tags: ["Hardware", "Software", "Troubleshooting"],
     icon: "cpu",
-    accent: "#D7FF3F",
+    accent: "#F2B6A0",
   },
   {
     date: "March 25, 2025",
@@ -287,7 +296,7 @@ export const certifications = [
     issuer: "Cisco Networking Academy",
     tags: ["Threats", "Security", "Risk"],
     icon: "shield",
-    accent: "#D7FF3F",
+    accent: "#AEB8FF",
   },
   {
     date: "December 08, 2024",
@@ -295,7 +304,7 @@ export const certifications = [
     issuer: "Cisco Networking Academy",
     tags: ["Cybersecurity", "Networking", "Safety"],
     icon: "lock",
-    accent: "#D7FF3F",
+    accent: "#B8D8C4",
   },
 ];
 

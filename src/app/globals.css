@@ -3,23 +3,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0b0c09;
-  --color-graphite: #171a13;
-  --color-paper: #f4efe3;
-  --color-acid: #d7ff3f;
+  --color-ink: #101114;
+  --color-graphite: #202027;
+  --color-paper: #F7F1EC;
+  --color-peach: #F2B6A0;
   --font-display: Geist, "Inter Tight", Inter, system-ui, sans-serif;
   --font-body: Geist, Inter, system-ui, sans-serif;
 }
 
 * {
   box-sizing: border-box;
-  scrollbar-color: rgba(215, 255, 63, 0.44) #0b0c09;
+  scrollbar-color: rgba(242, 182, 160, 0.44) #101114;
 }
 
 html {
   min-width: 320px;
-  background: #0b0c09;
-  color: #f4efe3;
+  background: #101114;
+  color: #F7F1EC;
   scroll-behavior: smooth;
 }
 
@@ -27,8 +27,8 @@ body {
   margin: 0;
   min-width: 320px;
   overflow-x: hidden;
-  background: #0b0c09;
-  color: #f4efe3;
+  background: #101114;
+  color: #F7F1EC;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -40,17 +40,17 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0c09;
+  background: #101114;
 }
 
 ::-webkit-scrollbar-thumb {
-  border: 3px solid #0b0c09;
+  border: 3px solid #101114;
   border-radius: 999px;
-  background: rgba(215, 255, 63, 0.46);
+  background: rgba(242, 182, 160, 0.46);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(215, 255, 63, 0.68);
+  background: rgba(242, 182, 160, 0.68);
 }
 
 a {
@@ -75,8 +75,8 @@ video {
 }
 
 ::selection {
-  background: rgba(215, 255, 63, 0.28);
-  color: #0b0c09;
+  background: rgba(242, 182, 160, 0.28);
+  color: #101114;
 }
 
 html.lenis,
