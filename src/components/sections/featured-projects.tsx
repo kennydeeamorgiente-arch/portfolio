@@ -16,9 +16,9 @@ export async function FeaturedProjects() {
             <div>
               <p className="eyebrow">Selected Work</p>
               <h2 className="section-title">
-                Featured Project
+                Featured
                 <br />
-                Case Studies
+                Projects
               </h2>
             </div>
           </Reveal>

@@ -187,7 +187,7 @@ export function Hero() {
               className="inline-flex h-12 items-center gap-2 rounded-full bg-crimson px-6 text-sm font-semibold uppercase tracking-[0.14em] text-bone"
               href="#projects"
             >
-              View Case Studies
+              View Projects
               <ArrowUpRight aria-hidden="true" size={16} />
             </MagneticLink>
             {resumeLink ? (
@@ -253,7 +253,7 @@ export function Hero() {
             </p>
             <div className="mt-5 grid gap-3 sm:grid-cols-3">
               {[
-                [SquareCode, "4 focused case studies"],
+                [SquareCode, "4 focused projects"],
                 [Server, "Node.js and CodeIgniter backends"],
                 [Database, `${certifications.length} certifications listed`],
               ].map(([Icon, label]) => (

@@ -23,7 +23,7 @@ export function EducationSection() {
             </h2>
             <p className="section-subtitle">
               Formal education and academic recognition, separated from work
-              experience and project case studies.
+              experience and projects.
             </p>
           </div>
         </Reveal>

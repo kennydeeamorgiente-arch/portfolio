@@ -43,7 +43,7 @@ public/
 ## Edit Your Content
 
 - Update your name, email, location, and links in `src/content/site.ts`.
-- Add project case studies and proof images in `src/content/projects.ts`.
+- Add projects and proof images in `src/content/projects.ts`.
 - Add certificates in `src/content/certifications.ts`.
 - Place project screenshots in `public/images/projects/`.
 - Place certificate images in `public/images/certifications/`.
@@ -51,7 +51,7 @@ public/
 
 ## Node.js API Routes
 
-- `GET /api/projects` returns all project case studies from Supabase, with local fallback data when Supabase is not configured.
+- `GET /api/projects` returns all projects from Supabase, with local fallback data when Supabase is not configured.
 - `GET /api/certifications` returns all certificate records from Supabase, with local fallback data when Supabase is not configured.
 - `POST /api/contact` stores contact form messages in Supabase.
 

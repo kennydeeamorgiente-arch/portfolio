@@ -27,7 +27,7 @@ type StackGroup = {
   platform?: string[];
 };
 
-type CaseStudy = {
+type Project = {
   details: string[];
   image: string;
   name: string;
@@ -40,7 +40,7 @@ type CaseStudy = {
   type: string;
 };
 
-const caseStudies: CaseStudy[] = [
+const projects: Project[] = [
   {
     name: "PacBiz Ticketing System",
     type: "Relevant Experience",
@@ -229,7 +229,7 @@ const stackRows = [
 ] as const;
 
 export function Projects() {
-  const [expandedProject, setExpandedProject] = useState(caseStudies[0].name);
+  const [expandedProject, setExpandedProject] = useState(projects[0].name);
 
   return (
     <section
@@ -257,7 +257,7 @@ export function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
           >
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.32em] text-ochre">
-              Case Studies
+              Projects
             </p>
             <h2 className="max-w-4xl text-5xl font-semibold uppercase leading-[0.92] tracking-[-0.055em] sm:text-7xl md:text-8xl">
               Real work, school systems, and proof.
@@ -271,14 +271,14 @@ export function Projects() {
             viewport={{ once: true, margin: "-100px" }}
             whileInView={{ opacity: 1, y: 0 }}
           >
-            Every case study shows my role, the problem, the solution, proof
+            Every project shows my role, the problem, the solution, proof
             images, details, and the exact frontend/backend/framework/database
             stack used.
           </motion.p>
         </div>
 
         <div className="mt-16 grid gap-5">
-          {caseStudies.map((project, index) => {
+          {projects.map((project, index) => {
             const isExpanded = expandedProject === project.name;
 
             return (
