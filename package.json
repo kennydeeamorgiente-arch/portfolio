@@ -4,27 +4,17 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "dev:log": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-with-log.ps1 dev",
     "build": "next build",
-    "build:log": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-with-log.ps1 build",
     "start": "next start",
-    "start:log": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-with-log.ps1 start",
-    "lint": "eslint",
-    "lint:log": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-with-log.ps1 lint"
+    "lint": "eslint"
   },
   "dependencies": {
     "@studio-freight/react-lenis": "^0.0.47",
-    "@supabase/ssr": "^0.10.3",
-    "@supabase/supabase-js": "^2.106.2",
-    "@types/three": "^0.184.1",
-    "clsx": "^2.1.1",
     "framer-motion": "^12.40.0",
     "lucide-react": "^1.17.0",
     "next": "16.2.6",
     "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "tailwind-merge": "^3.6.0",
-    "three": "^0.184.0"
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

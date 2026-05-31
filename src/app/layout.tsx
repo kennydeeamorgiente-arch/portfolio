@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
 import { LenisProvider } from "@/components/providers/LenisProvider";
-import { profile } from "@/content/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://kennydee-amorgiente.vercel.app"),
   title: {
-    default: `${profile.name} | Full-Stack Developer`,
-    template: `%s | ${profile.name}`,
+    default: "Kenny Dee Amorgiente | Web Developer",
+    template: "%s | Kenny Dee Amorgiente",
   },
-  description: profile.summary,
+  description:
+    "IT graduate from Foundation University, Dumaguete. I build scalable backends and interactive frontends - Next.js, Node.js, CodeIgniter, React, PostgreSQL.",
+  openGraph: {
+    title: "Kenny Dee Amorgiente | Web Developer",
+    description:
+      "Portfolio of Kenny Dee Amorgiente, focused on scalable backend systems and interactive frontend workflows.",
+    images: ["/images/profile/MyProfile.png"],
+    locale: "en_PH",
+  },
 };
 
 export default function RootLayout({
@@ -18,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="bg-[#dcdacf] text-[#38292b] antialiased [font-family:Geist,Inter,system-ui,sans-serif]">
+      <body>
         <LenisProvider>{children}</LenisProvider>
       </body>
     </html>

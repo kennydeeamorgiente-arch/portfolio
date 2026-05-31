@@ -1,13 +1,3 @@
-export type NavigationItem = {
-  label: string;
-  href: string;
-};
-
-export type SocialLink = {
-  label: string;
-  href: string;
-};
-
 export type Project = {
   slug: string;
   title: string;
@@ -30,21 +20,4 @@ export type Certification = {
   credentialId: string;
   image: string;
   skills: string[];
-};
-
-export type Education = {
-  period: string;
-  program: string;
-  institution: string;
-  focus: string;
-  highlights: string[];
-};
-
-export type Experience = {
-  period: string;
-  role: string;
-  company: string;
-  summary: string;
-  highlights: string[];
-  stack?: string[];
 };
