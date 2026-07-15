@@ -98,6 +98,28 @@
   background: rgba(242, 182, 160, 0.1);
 }
 
+.cursorLabel {
+  position: absolute;
+  top: 50%;
+  left: 28px;
+  min-width: max-content;
+  transform: translateY(-50%);
+  padding: 5px 8px;
+  border: 1px solid rgba(242, 182, 160, 0.34);
+  border-radius: 999px;
+  background: rgba(16, 17, 20, 0.82);
+  color: var(--indigo-light);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.66rem;
+  opacity: 0;
+  transition: opacity 150ms ease;
+  white-space: nowrap;
+}
+
+.cursorActive .cursorLabel {
+  opacity: 1;
+}
+
 .navWrap {
   position: fixed;
   top: 18px;
@@ -365,6 +387,122 @@
   margin: 24px 0 0;
   color: var(--text-secondary);
   font-size: 1.16rem;
+  line-height: 1.7;
+}
+
+.heroConsole {
+  width: min(100%, 660px);
+  margin-top: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(242, 182, 160, 0.22);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(184, 216, 196, 0.07), transparent 34%),
+    linear-gradient(180deg, rgba(32, 32, 39, 0.9), rgba(18, 19, 23, 0.92));
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(247, 241, 236, 0.06);
+}
+
+.consoleTop {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
+  border-bottom: 1px solid rgba(247, 241, 236, 0.08);
+  background: rgba(16, 17, 20, 0.72);
+}
+
+.consoleTop span {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--indigo);
+}
+
+.consoleTop span:nth-child(2) {
+  background: var(--teal);
+}
+
+.consoleTop span:nth-child(3) {
+  background: var(--lavender);
+}
+
+.consoleTop strong {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+.consoleBody {
+  display: grid;
+  gap: 10px;
+  padding: 15px;
+}
+
+.consoleLine {
+  display: grid;
+  grid-template-columns: minmax(128px, 0.42fr) 1fr;
+  gap: 14px;
+  align-items: baseline;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.consoleLine span {
+  position: relative;
+  overflow: hidden;
+  color: var(--teal);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.consoleLine:last-child span::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 1em;
+  margin-left: 5px;
+  background: var(--teal);
+  transform: translateY(2px);
+  animation: caretBlink 950ms steps(1) infinite;
+}
+
+.consoleLine strong {
+  color: var(--cream);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.consoleMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(247, 241, 236, 0.08);
+}
+
+.consoleMetrics span {
+  display: grid;
+  gap: 4px;
+  min-height: 58px;
+  align-content: center;
+  padding: 0 14px;
+  border-right: 1px solid rgba(247, 241, 236, 0.08);
+  color: var(--text-muted);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.consoleMetrics span:last-child {
+  border-right: 0;
+}
+
+.consoleMetrics strong {
+  color: var(--indigo-light);
+  font-size: 0.8rem;
+  text-transform: none;
 }
 
 .heroActions {
@@ -952,6 +1090,109 @@
   color: var(--cream);
 }
 
+.stackSignalBoard {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.stackSignalHeader {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.stackSignalHeader span {
+  color: var(--text-muted);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.stackSignalHeader strong {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border: 1px solid var(--border-hover);
+  border-radius: 8px;
+  background: rgba(242, 182, 160, 0.08);
+  color: var(--indigo-light);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 1.2rem;
+}
+
+.stackSignalList {
+  display: grid;
+  gap: 10px;
+}
+
+.stackSignalItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) minmax(90px, 140px);
+  gap: 14px;
+  align-items: center;
+  min-height: 72px;
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(247, 241, 236, 0.08);
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(184, 216, 196, 0.07), transparent 42%),
+    rgba(16, 17, 20, 0.38);
+}
+
+.stackSignalItem::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--teal);
+  box-shadow: 0 0 18px rgba(184, 216, 196, 0.34);
+}
+
+.stackSignalItem > span {
+  color: var(--teal);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+}
+
+.stackSignalItem strong,
+.stackSignalEmpty strong {
+  color: var(--cream);
+}
+
+.stackSignalItem p,
+.stackSignalEmpty p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.stackSignalItem i {
+  display: block;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, var(--indigo-light) var(--signal-strength), transparent 0),
+    rgba(247, 241, 236, 0.08);
+}
+
+.stackSignalEmpty {
+  min-height: 96px;
+  padding: 18px;
+  border: 1px dashed var(--border-default);
+  border-radius: 8px;
+  background: rgba(16, 17, 20, 0.32);
+}
+
 .projects {
   background:
     repeating-linear-gradient(0deg, rgba(247, 241, 236, 0.025) 0 1px, transparent 1px 4.8rem),
@@ -971,6 +1212,7 @@
 
 .projectScene {
   position: relative;
+  perspective: 1400px;
 }
 
 .projectCard {
@@ -983,10 +1225,12 @@
   border-radius: 10px;
   overflow: visible;
   isolation: isolate;
+  transform-style: preserve-3d;
   background:
     linear-gradient(135deg, rgba(247, 241, 236, 0.035) 0%, transparent 58%),
     #1b1c22;
   backdrop-filter: none;
+  will-change: transform;
   transition:
     border-color 180ms ease,
     box-shadow 180ms ease,
@@ -1002,9 +1246,31 @@
   pointer-events: none;
 }
 
+.projectCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at var(--cursor-x, 50%) var(--cursor-y, 50%),
+      color-mix(in srgb, var(--project-accent) 18%, transparent),
+      transparent 42%
+    ),
+    linear-gradient(135deg, transparent 60%, color-mix(in srgb, var(--project-accent) 10%, transparent));
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
 .projectCard:hover {
   border-color: color-mix(in srgb, var(--project-accent) 55%, transparent);
   box-shadow: 0 0 56px color-mix(in srgb, var(--project-accent) 20%, transparent);
+}
+
+.projectCard:hover::after {
+  opacity: 1;
 }
 
 .projectCardExpanded {
@@ -1038,6 +1304,14 @@
     z-index: 1;
     margin-top: 0;
   }
+}
+
+.projectInfo,
+.projectMediaColumn,
+.projectBottom,
+.projectDetails {
+  position: relative;
+  z-index: 1;
 }
 
 .projectMeta {
@@ -1112,6 +1386,8 @@
     repeating-linear-gradient(90deg, rgba(247, 241, 236, 0.04) 0 1px, transparent 1px 18px),
     #17181c;
   clip-path: polygon(0 0, 93% 0, 100% 11%, 100% 100%, 6% 100%, 0 91%);
+  transform: translateZ(0);
+  transition: transform 220ms ease;
 }
 
 .projectImageWrap::before {
@@ -1122,6 +1398,7 @@
   pointer-events: none;
   border: 1px solid color-mix(in srgb, var(--project-accent) 20%, transparent);
   opacity: 0.5;
+  animation: projectScan 5s linear infinite;
 }
 
 .projectImageWrap::after {
@@ -1147,10 +1424,29 @@
   position: absolute;
   inset: 0 0 auto;
   z-index: 6;
+  display: flex;
   height: 34px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
   pointer-events: none;
   background: color-mix(in srgb, var(--project-accent) 22%, #17181c);
   clip-path: polygon(0 0, 94% 0, 100% 100%, 0 100%);
+}
+
+.projectImageTopFrame i {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(247, 241, 236, 0.5);
+}
+
+.projectImageTopFrame strong {
+  margin-left: auto;
+  color: rgba(247, 241, 236, 0.72);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.64rem;
+  font-weight: 500;
 }
 
 .projectImageSideFrame {
@@ -1181,6 +1477,10 @@
 
 .projectCard:hover .projectImage {
   transform: scale(1.02);
+}
+
+.projectCard:hover .projectImageWrap {
+  transform: translateZ(22px);
 }
 
 .projectStackGroups {
@@ -1660,6 +1960,29 @@
   }
 }
 
+@keyframes caretBlink {
+  0%,
+  48% {
+    opacity: 1;
+  }
+  49%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes projectScan {
+  0% {
+    transform: translateY(-8px);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+  100% {
+    transform: translateY(-8px);
+  }
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -1729,6 +2052,10 @@
     grid-template-columns: 1fr;
   }
 
+  .stackSignalBoard {
+    grid-template-columns: 1fr;
+  }
+
   .footer {
     grid-template-columns: 1fr;
   }
@@ -1774,6 +2101,29 @@
   .heroName {
     margin-top: 22px;
     font-size: 3.35rem;
+  }
+
+  .heroConsole {
+    margin-top: 22px;
+  }
+
+  .consoleLine {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .consoleMetrics {
+    grid-template-columns: 1fr;
+  }
+
+  .consoleMetrics span {
+    min-height: 48px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(247, 241, 236, 0.08);
+  }
+
+  .consoleMetrics span:last-child {
+    border-bottom: 0;
   }
 
   .sectionHeader h2,
@@ -1842,10 +2192,25 @@
     top: auto;
     padding: 22px;
     border-radius: 18px;
+    transform: none !important;
   }
 
   .projectCard h3 {
     font-size: 2.05rem;
+  }
+
+  .stackSignalHeader strong {
+    width: 52px;
+    height: 52px;
+    font-size: 1rem;
+  }
+
+  .stackSignalItem {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+
+  .stackSignalItem i {
+    grid-column: 1 / -1;
   }
 
   .projectBottom {

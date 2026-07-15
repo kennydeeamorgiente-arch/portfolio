@@ -10,6 +10,7 @@ import {
   useScroll,
   useSpring,
   useTransform,
+  type MotionStyle,
   type Variants,
 } from "framer-motion";
 import {
@@ -98,9 +99,25 @@ const certIcons = {
   lock: Lock,
 };
 
+const heroConsoleLines = [
+  { command: "whoami", response: profile.fullName },
+  { command: "ship --focus", response: "Dashboards, APIs, workflows" },
+  { command: "status", response: "Open for web developer roles" },
+];
+
+const heroConsoleMetrics = [
+  { label: "Systems", value: "4" },
+  { label: "Core", value: "Next.js + PHP" },
+  { label: "Mode", value: "Build-ready" },
+];
+
 function scrollToSection(target: string) {
   document.getElementById(target)?.scrollIntoView({ behavior: "smooth" });
   window.history.replaceState(null, "", `#${target}`);
+}
+
+function normalizeStackValue(value: string) {
+  return value.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
 export function HomePortfolio() {
@@ -202,11 +219,17 @@ function ScrollProgress() {
 function CustomCursor() {
   const [position, setPosition] = useState({ x: -100, y: -100 });
   const [isActive, setIsActive] = useState(false);
+  const [label, setLabel] = useState("");
 
   useEffect(() => {
     function move(event: PointerEvent) {
+      const target = (event.target as HTMLElement | null)?.closest<HTMLElement>(
+        "a, button, [data-cursor]",
+      );
+
       setPosition({ x: event.clientX, y: event.clientY });
-      setIsActive(Boolean((event.target as HTMLElement | null)?.closest("a, button, [data-cursor]")));
+      setIsActive(Boolean(target));
+      setLabel(target?.dataset.cursorLabel ?? "");
     }
 
     window.addEventListener("pointermove", move, { passive: true });
@@ -221,7 +244,9 @@ function CustomCursor() {
       style={{
         transform: `translate3d(${position.x}px, ${position.y}px, 0) translate(-50%, -50%)`,
       }}
-    />
+    >
+      {label ? <span className={styles.cursorLabel}>{label}</span> : null}
+    </div>
   );
 }
 
@@ -374,11 +399,13 @@ function SectionHeader({
 
 function MagneticButton({
   children,
+  cursorLabel,
   href,
   variant = "primary",
   target,
 }: {
   children: ReactNode;
+  cursorLabel?: string;
   href: string;
   variant?: "primary" | "secondary";
   target?: string;
@@ -409,6 +436,7 @@ function MagneticButton({
       className={`${styles.magneticButton} ${
         variant === "secondary" ? styles.magneticButtonSecondary : ""
       }`}
+      data-cursor-label={cursorLabel}
       href={href}
       onMouseLeave={reset}
       onMouseMove={onMouseMove}
@@ -526,14 +554,50 @@ function HeroSection() {
           </h1>
 
           <motion.p className={styles.heroTagline} variants={fadeUp}>
-            Web Developer
+            Dashboard builder for support queues, payroll, parking, and campus workflows.
           </motion.p>
 
+          <motion.div className={styles.heroConsole} data-cursor-label="Live profile" variants={fadeUp}>
+            <div className={styles.consoleTop} aria-hidden="true">
+              <span />
+              <span />
+              <span />
+              <strong>portfolio://kenny-dee</strong>
+            </div>
+            <div className={styles.consoleBody}>
+              {heroConsoleLines.map((line, index) => (
+                <motion.div
+                  className={styles.consoleLine}
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.72 + index * 0.14, duration: 0.32, ease }}
+                  key={line.command}
+                >
+                  <span>$ {line.command}</span>
+                  <strong>{line.response}</strong>
+                </motion.div>
+              ))}
+            </div>
+            <div className={styles.consoleMetrics}>
+              {heroConsoleMetrics.map((metric) => (
+                <span key={metric.label}>
+                  {metric.label}
+                  <strong>{metric.value}</strong>
+                </span>
+              ))}
+            </div>
+          </motion.div>
+
           <motion.div className={styles.heroActions} variants={fadeUp}>
-            <MagneticButton href="#projects">
+            <MagneticButton cursorLabel="Projects" href="#projects">
               View My Work <ArrowRight aria-hidden="true" size={18} />
             </MagneticButton>
-            <MagneticButton href={profile.resume} target="_blank" variant="secondary">
+            <MagneticButton
+              cursorLabel="Open PDF"
+              href={profile.resume}
+              target="_blank"
+              variant="secondary"
+            >
               Download Resume <Download aria-hidden="true" size={18} />
             </MagneticButton>
           </motion.div>
@@ -573,6 +637,7 @@ function HeroSection() {
           <motion.div
             className={styles.profileFrame}
             data-cursor="image"
+            data-cursor-label="Profile"
             onMouseLeave={resetImageTilt}
             onMouseMove={onImageMove}
             style={{ rotateX, rotateY }}
@@ -722,6 +787,24 @@ function TechStackSection() {
     () => stackCategories.find((category) => category.id === activeTab) ?? stackCategories[0],
     [activeTab],
   );
+  const activeProjectSignals = useMemo(() => {
+    const activeSkillKeys = new Set(activeCategory.skills.map(normalizeStackValue));
+
+    return projects
+      .map((project) => {
+        const stackValues = Object.values(project.stack).flat();
+        const matches = Array.from(
+          new Set(stackValues.filter((value) => activeSkillKeys.has(normalizeStackValue(value)))),
+        );
+
+        return {
+          matches,
+          project,
+          strength: Math.min(100, Math.max(22, matches.length * 28)),
+        };
+      })
+      .filter((signal) => signal.matches.length > 0);
+  }, [activeCategory]);
 
   return (
     <section className={`${styles.section} ${styles.stack}`} id="tech-stack">
@@ -786,6 +869,39 @@ function TechStackSection() {
                   {skill}
                 </motion.span>
               ))}
+            </div>
+
+            <div className={styles.stackSignalBoard}>
+              <div className={styles.stackSignalHeader}>
+                <span>Project signal</span>
+                <strong>{activeProjectSignals.length || "Ready"}</strong>
+              </div>
+
+              <div className={styles.stackSignalList}>
+                {activeProjectSignals.length ? (
+                  activeProjectSignals.map((signal, index) => (
+                    <motion.div
+                      animate={{ opacity: 1, x: 0 }}
+                      className={styles.stackSignalItem}
+                      initial={{ opacity: 0, x: -18 }}
+                      key={signal.project.id}
+                      transition={{ delay: 0.08 + index * 0.05, duration: 0.28 }}
+                    >
+                      <span>{signal.project.id}</span>
+                      <div>
+                        <strong>{signal.project.title}</strong>
+                        <p>{signal.matches.join(" / ")}</p>
+                      </div>
+                      <i style={{ "--signal-strength": `${signal.strength}%` } as CSSProperties} />
+                    </motion.div>
+                  ))
+                ) : (
+                  <div className={styles.stackSignalEmpty}>
+                    <strong>Research lane</strong>
+                    <p>AI tooling and vector workflows are ready for the next build.</p>
+                  </div>
+                )}
+              </div>
             </div>
           </motion.div>
         </AnimatePresence>
@@ -865,11 +981,41 @@ function ProjectCard({
   const cardRef = useRef<HTMLElement>(null);
   const detailsRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
+  const pointerX = useMotionValue(50);
+  const pointerY = useMotionValue(50);
+  const cursorX = useTransform(pointerX, (latest) => `${latest}%`);
+  const cursorY = useTransform(pointerY, (latest) => `${latest}%`);
+  const cardRotateY = useTransform(pointerX, [0, 100], [-4.5, 4.5]);
+  const cardRotateX = useTransform(pointerY, [0, 100], [3.5, -3.5]);
+  const smoothRotateX = useSpring(cardRotateX, { stiffness: 180, damping: 20 });
+  const smoothRotateY = useSpring(cardRotateY, { stiffness: 180, damping: 20 });
   const style = {
     "--project-accent": project.accentColor,
     "--project-top": `${96 + index * 16}px`,
     "--project-z": 10 + index,
   } as CSSProperties;
+  const motionStyle = {
+    ...style,
+    "--cursor-x": cursorX,
+    "--cursor-y": cursorY,
+    rotateX: shouldReduceMotion ? 0 : smoothRotateX,
+    rotateY: shouldReduceMotion ? 0 : smoothRotateY,
+  } as MotionStyle & CSSProperties;
+
+  function onCardMove(event: MouseEvent<HTMLElement>) {
+    if (shouldReduceMotion) {
+      return;
+    }
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    pointerX.set(((event.clientX - rect.left) / rect.width) * 100);
+    pointerY.set(((event.clientY - rect.top) / rect.height) * 100);
+  }
+
+  function resetCardTilt() {
+    pointerX.set(50);
+    pointerY.set(50);
+  }
 
   useEffect(() => {
     if (!isExpanded) {
@@ -902,9 +1048,12 @@ function ProjectCard({
     <div className={styles.projectScene}>
       <motion.article
         className={`${styles.projectCard} ${isExpanded ? styles.projectCardExpanded : ""}`}
+        data-cursor-label="Inspect"
         initial={{ opacity: 0, y: 70 }}
+        onMouseLeave={resetCardTilt}
+        onMouseMove={onCardMove}
         ref={cardRef}
-        style={style}
+        style={motionStyle}
         viewport={{ once: false, margin: "-120px" }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.72, ease }}
@@ -923,7 +1072,12 @@ function ProjectCard({
 
         <div className={styles.projectMediaColumn}>
           <div className={styles.projectImageWrap}>
-            <span className={styles.projectImageTopFrame} aria-hidden="true" />
+            <span className={styles.projectImageTopFrame} aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <strong>{project.id}.preview</strong>
+            </span>
             <span className={styles.projectImageSideFrame} aria-hidden="true">
               <span>{project.title}</span>
               <span>{project.role}</span>
