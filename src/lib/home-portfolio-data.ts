@@ -4,7 +4,7 @@ export const profile = {
   title: "Web Developer",
   email: "kennydee.amorgiente@foundationu.com",
   location: "Basay, Negros Oriental, Philippines",
-  resume: "/documents/Kenny_Dee_Amorgiente_Resume.pdf",
+  resume: "/documents/KennyDee_Amorgiente_Resume.pdf",
   avatar: "/images/profile/MyProfile.png",
 };
 
