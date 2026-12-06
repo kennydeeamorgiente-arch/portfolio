@@ -8,10 +8,26 @@ export const profile = {
   avatar: "/images/profile/MyProfile.png",
 };
 
+export const projectAvailability = "Available for project-based website and web app development";
+
+export const pacBizProjectSlug = "pacbiz-ticketing-system";
+
+export const pacBizExperience = {
+  company: "Pac-Biz Out Sourcing",
+  role: "IT Support Specialist",
+  startDate: "2026-09-02",
+  startLabel: "September 2, 2026",
+  responsibilities: [
+    "Continue maintaining and improving the PacBiz Ticketing System.",
+    "Troubleshoot software and hardware issues and provide day-to-day IT support.",
+  ],
+};
+
 export const navItems = [
+  { label: "Projects", target: "projects" },
+  { label: "Experience", target: "experience" },
   { label: "About", target: "about" },
   { label: "Stack", target: "tech-stack" },
-  { label: "Projects", target: "projects" },
   { label: "Education", target: "education" },
   { label: "Certs", target: "certifications" },
   { label: "Contact", target: "contact" },
@@ -31,25 +47,17 @@ export const socialLinks = [
   { platform: "Email", url: "mailto:kennydee.amorgiente@foundationu.com" },
 ];
 
-export const heroStats = [
-  { value: "4", label: "Case Studies" },
-  { value: "2026", label: "Graduated" },
-  { value: "3", label: "Certifications" },
-  { value: "2+", label: "Years Building" },
-];
-
 export const aboutParagraphs = [
-  "I'm Kenny Dee Amorgiente, a Web Developer and fresh IT graduate from Foundation University, Dumaguete City - Batch 2026.",
-  "I specialize in building real, production-ready web systems: payroll dashboards, ticketing platforms, campus event approval flows, and parking management tools. Not just demos - systems people depend on.",
-  "My work lives between thoughtful backend logic and interfaces that feel fast and natural to use. I care about clean architecture, clear data flow, and UI that does not need a manual.",
-  "Currently open to roles, internships, or project collaborations where both backend depth and frontend quality matter.",
+  "I'm Kenny Dee Amorgiente, a web developer and IT Support Specialist at Pac-Biz Out Sourcing. I graduated from Foundation University in Dumaguete in 2026.",
+  "I've built web apps for payroll, IT support, parking management, and campus event approvals. At Pac-Biz, I keep improving the ticketing system and help staff troubleshoot software and hardware issues.",
+  "I’m available for project-based work building websites, dashboards, and web apps.",
 ];
 
 export const quickFacts = [
   "Basay, Negros Oriental, Philippines",
   "BSIT - Foundation University, 2026",
   "Cum Laude + Dean's Lister 2023-2026",
-  "Open to Work - Web Developer Roles",
+  "Available for project-based web work",
 ];
 
 export const valuePills = [
@@ -62,9 +70,8 @@ export const valuePills = [
 
 export const currently = [
   "Basay, Negros Oriental",
-  "Fresh Grad - Batch 2026",
-  "Open for opportunities",
-  "Building new projects",
+  "IT Support Specialist at Pac-Biz Out Sourcing",
+  "Open to website and web app projects",
 ];
 
 export const techMarquee = [
@@ -154,13 +161,15 @@ export const stackCategories = [
 export const projects = [
   {
     id: "01",
-    badge: "Relevant Experience",
+    slug: pacBizProjectSlug,
+    category: "IT support",
+    badge: "Ongoing Work",
     title: "PacBiz Ticketing System",
-    role: "IT Intern - Admin Dashboard Developer",
+    role: "IT Intern → IT Support Specialist",
     problem:
       "Manual handling and triaging of support requests caused bottlenecks and delayed response times.",
     solution:
-      "Built admin-facing dashboard views for ticket status, queues, workload tracking, support visibility, and Gmail OAuth email intake.",
+      "Built admin dashboard views and helped integrate Gmail intake during my internship. I continue to improve the system as an IT Support Specialist.",
     outcome:
       "Helped the IT support team review incoming requests with clearer status, queue, and workload context.",
     details: [
@@ -176,10 +185,11 @@ export const projects = [
       integrations: ["Gmail OAuth", "Email automation"],
     },
     image: "/images/projects/Pac-Biz-TechView.png",
-    accentColor: "#AEB8FF",
   },
   {
     id: "02",
+    slug: "pasokpay-hr-payroll-system",
+    category: "Payroll",
     badge: "Relevant Experience",
     title: "Pasok-Pay",
     role: "Part-Time Web Developer",
@@ -201,10 +211,11 @@ export const projects = [
       database: ["PostgreSQL"],
     },
     image: "/images/projects/Pasokpay-adminhrview.png",
-    accentColor: "#B8D8C4",
   },
   {
     id: "03",
+    slug: "tappark-parking-management-system",
+    category: "Parking management",
     badge: "Capstone Project",
     title: "TapPark",
     role: "Web Developer - Admin Dashboard",
@@ -225,10 +236,11 @@ export const projects = [
       database: ["MySQL"],
     },
     image: "/images/projects/Tappark-dashboard-Admin.png",
-    accentColor: "#F2B6A0",
   },
   {
     id: "04",
+    slug: "fusoms-organization-management-system",
+    category: "Campus events",
     badge: "University Project",
     title: "FUSOMS",
     role: "Web Developer - Full System",
@@ -249,7 +261,6 @@ export const projects = [
       database: ["MySQL"],
     },
     image: "/images/projects/FUSOMS-AdminView.png",
-    accentColor: "#E6C7F2",
   },
 ];
 
